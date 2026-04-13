@@ -21,7 +21,14 @@ public class VehiculoCombustible extends Vehiculo {
 
     @Override
     public double calcularConsumo(double kilometros) {
-        double total = kilometrosPorLitro - litrosExtra;
-        return total;
+        double consumo = kilometros / kilometrosPorLitro;
+        double distancia = (int) kilometros/15;
+        
+        if(anio<2021)
+        {
+            consumo += litrosExtra * distancia;
+        }
+        
+        return consumo;
     }
 }

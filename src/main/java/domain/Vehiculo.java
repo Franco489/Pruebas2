@@ -39,9 +39,8 @@ public abstract class Vehiculo {
         return sucursal.getCodigo();
     }
     
-    public double calcularConsumo(double kilometros) {
-        return 0;
-    }
+    public abstract double calcularConsumo(double kilometros) ;
+    
 
     public boolean esDe(VehiculoTipo tipo){
         return this.tipo == tipo;

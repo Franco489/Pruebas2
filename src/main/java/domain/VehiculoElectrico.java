@@ -8,12 +8,12 @@ public class VehiculoElectrico extends Vehiculo {
         super(VehiculoTipo.ELECTRICO, patente, marca, modelo, anio, capacidadCarga, sucursal);
         this.kwhBase = kwhBase;
     }
-
-    public double calcularConsumo() {
-        double total = kwhBase;
+    @Override
+    public double calcularConsumo(double kilometros) {
+        double total = kwhBase * (kilometros/100);
 
         if (capacidadCarga >= 1200) {
-            total = total + 0.15;
+            total += ( total * 0.15) ;
         }
 
         return total;
